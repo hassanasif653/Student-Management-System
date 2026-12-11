@@ -336,7 +336,7 @@ HTML = """
     <div class="header">
         <div>
             <h1>Student Management System</h1>
-            <p>Organize and manage student records cleanly.</p>
+            <p>Fast &amp; clean portal to manage student records.</p>
         </div>
         <div class="stat-pill">
             {{ students|length }} {{ 'Student' if students|length == 1 else 'Students' }}
