@@ -1,0 +1,26 @@
+---
+- name: Configure and Deploy Student Management System
+  hosts: local
+  become: false
+  tasks:
+    - name: Verify Python is installed
+      command: python3 --version
+      register: python_ver
+
+    - name: Show Python version
+      debug:
+        var: python_ver.stdout
+
+    - name: Ensure application data directory exists
+      file:
+        path: ../data
+        state: directory
+        mode: '0755'
+
+    - name: Verify Docker container status
+      command: docker ps
+      register: docker_status
+
+    - name: Display running containers
+      debug:
+        var: docker_status.stdout_lines
